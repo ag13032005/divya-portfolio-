@@ -314,24 +314,21 @@ function initHeroAnimations() {
    IMAGE LAZY LOADING
    ============================================= */
 (function initLazyLoad() {
-  const lazyImages = selectAll('img[loading="lazy"]');
+  // Exclude carousel slides (.diary-slide) and software icons (.sw-icon) so their visibility is never interfered with
+  const lazyImages = selectAll('img[loading="lazy"]:not(.diary-slide):not(.sw-icon)');
   if (!lazyImages.length) return;
 
-  const imageObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        img.style.opacity = '0';
-        img.style.transition = 'opacity 0.5s ease';
-        img.onload = () => {
-          img.style.opacity = '1';
-        };
-        imageObserver.unobserve(img);
-      }
-    });
+  lazyImages.forEach(img => {
+    if (img.complete && img.naturalWidth > 0) {
+      img.style.opacity = '1';
+    } else {
+      img.style.opacity = '0';
+      img.style.transition = 'opacity 0.4s ease';
+      const reveal = () => { img.style.opacity = '1'; };
+      img.addEventListener('load', reveal, { once: true });
+      img.addEventListener('error', reveal, { once: true });
+    }
   });
-
-  lazyImages.forEach(img => imageObserver.observe(img));
 })();
 
 /* =============================================
