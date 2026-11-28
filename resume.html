@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divyansh Shaw — Cinematographer & Creative Director | Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #111418;
+      --secondary: #2b303a;
+      --accent: #b8860b;
+      --accent-light: #f7f1e5;
+      --text-dark: #1e2229;
+      --text-muted: #5a606d;
+      --border: #e2e5ec;
+      --bg-sidebar: #f8f9fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: #eef1f6;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    /* Resume Container (A4 Ratio Single Page) */
+    .resume-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Header */
+    .resume-header {
+      background: linear-gradient(135deg, #111317 0%, #1a1e24 100%);
+      color: #ffffff;
+      padding: 24px 32px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .header-left h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .header-left .title-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5b95f;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 11px;
+      color: #bcc3ce;
+    }
+
+    .header-right a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .header-right a:hover {
+      color: #e5b95f;
+    }
+
+    .header-right .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-right svg {
+      width: 12px;
+      height: 12px;
+      stroke: #e5b95f;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Layout Body: 2 Columns */
+    .resume-body {
+      display: grid;
+      grid-template-columns: 1fr 68mm;
+      flex: 1;
+    }
+
+    /* Main Left Column */
+    .main-col {
+      padding: 22px 26px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Sidebar Right Column */
+    .side-col {
+      background: var(--bg-sidebar);
+      border-left: 1px solid var(--border);
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Section Headings */
+    .sec-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--accent);
+    }
+
+    .sec-title svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    /* Professional Summary */
+    .summary-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .summary-text strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Project / Filmography Items */
+    .film-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .film-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .film-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .film-title-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .film-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .film-type {
+      font-size: 10px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .film-client {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .film-role {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #3b4252;
+    }
+
+    .film-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Sidebar Content Elements */
+    .sidebar-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gear-category {
+      margin-bottom: 4px;
+    }
+
+    .gear-brand {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .gear-models {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Skills / Tag Badges */
+    .badge-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid #d5dae5;
+      color: var(--secondary);
+      padding: 2.5px 7px;
+      border-radius: 3px;
+    }
+
+    .badge.highlight {
+      background: #fff8eb;
+      border-color: #eed7a1;
+      color: #8c6300;
+    }
+
+    /* Software List */
+    .software-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      padding: 3px 0;
+      border-bottom: 1px dashed #e5e9f0;
+    }
+
+    .software-item:last-child {
+      border-bottom: none;
+    }
+
+    .software-name {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .software-role {
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    /* Education Item */
+    .edu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .edu-degree {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .edu-school {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .edu-details {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Floating Print Button for Browser View */
+    .print-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-print {
+      background: #111418;
+      color: #ffffff;
+      border: 1px solid #b8860b;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-print:hover {
+      background: #b8860b;
+      color: #111418;
+    }
+
+    /* Print Styles (Strict Single A4 Page) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      body {
+        background: transparent !important;
+        padding: 0 !important;
+        min-height: auto !important;
+      }
+
+      .print-bar {
+        display: none !important;
+      }
+
+      .resume-page {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Actions Bar -->
+  <div class="print-bar">
+    <button class="btn-print" onclick="window.print()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      Print / Save as PDF
+    </button>
+  </div>
+
+  <div class="resume-page">
+    
+    <!-- HEADER -->
+    <header class="resume-header">
+      <div class="header-left">
+        <h1>Divyansh Shaw</h1>
+        <div class="title-tag">Cinematographer &bull; Creative Director</div>
+      </div>
+      <div class="header-right">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Mumbai, India</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <a href="mailto:divyanshshaw22@gmail.com">divyanshshaw22@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <a href="https://dopds.netlify.app" target="_blank">dopds.netlify.app</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          <a href="https://www.instagram.com/_co.mradz_/" target="_blank">@_co.mradz_</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2-COLUMN BODY -->
+    <div class="resume-body">
+      
+      <!-- MAIN COLUMN: Profile & Filmography -->
+      <main class="main-col">
+        
+        <!-- PROFILE -->
+        <section>
+          <h2 class="sec-title">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+            Professional Profile
+          </h2>
+          <p class="summary-text">
+            Mumbai-based Cinematographer and Creative Director trained at <strong>Whistling Woods International</strong>, Asia’s premier film academy. Known for transforming raw visual narratives into cinematic poetry through deliberate camera language, expressive lighting design, and storytelling through movement. Experienced across narrative short films, high-concept documentaries, music videos, and commercials, operating professional cinema ecosystems (ARRI, Sony, RED, Canon) with an obsessive director's eye for detail, emotional tone, and cutting points.
+          </p>
+        </section>
+
+        <!-- SELECTED FILMOGRAPHY & CREDITS -->
+        <section>
+          <h2 class="sec-title">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+            Selected Filmography &amp; Key Credits
+          </h2>
+          <div class="film-list">
+
+            <!-- 1. Do Pahiye -->
+            <div class="film-item">
+              <div class="film-header">
+                <div class="film-title-group">
+                  <span class="film-name">Do Pahiye</span>
+                  <span class="film-type">| Documentary Short Film</span>
+                </div>
+                <span class="film-client">Chalchitra Rachnakaar Films</span>
+              </div>
+              <div class="film-role">Creative Director &bull; Cinematographer</div>
+              <p class="film-desc">
+                Helmed visual direction and cinematography chronicling the inspiring journeys of motorcyclists Nisha Rathore and Shilpa Nair. Captured high-speed road sequences, natural light portraits, and cinematic compositions across rugged outdoor landscapes.
+              </p>
+            </div>
+
+            <!-- 2. Leher -->
+            <div class="film-item">
+              <div class="film-header">
+                <div class="film-title-group">
+                  <span class="film-name">Leher</span>
+                  <span class="film-type">| Narrative Short Film</span>
+                </div>
+                <span class="film-client">Independent</span>
+              </div>
+              <div class="film-role">Director of Photography (Cinematographer)</div>
+              <p class="film-desc">
+                Crafted evocative low-key lighting setups, intimate framing, and nuanced color separation to establish emotional vulnerability and narrative tension throughout the film.
+              </p>
+            </div>
+
+            <!-- 3. In Her Shoes -->
+            <div class="film-item">
+              <div class="film-header">
+                <div class="film-title-group">
+                  <span class="film-name">In Her Shoes</span>
+                  <span class="film-type">| Narrative Short Film</span>
+                </div>
+                <span class="film-client">Independent</span>
+              </div>
+              <div class="film-role">Director of Photography (Cinematographer)</div>
+              <p class="film-desc">
+                Directed dynamic camera movement, motivated tracking shots, and expressive indoor lighting schemes to translate complex character psychology onto the screen.
+              </p>
+            </div>
+
+            <!-- 4. A Chit of a Tale -->
+            <div class="film-item">
+              <div class="film-header">
+                <div class="film-title-group">
+                  <span class="film-name">A Chit of a Tale</span>
+                  <span class="film-type">| Short Film</span>
+                </div>
+                <span class="film-client">006 Productions</span>
+              </div>
+              <div class="film-role">Director of Photography (Cinematographer)</div>
+              <p class="film-desc">
+                Designed suspenseful mood-lighting, controlled practical lights, and close-quarter camera framing to heighten dramatic mystery and emotional intensity.
+              </p>
+            </div>
+
+            <!-- 5. The Last Ride -->
+            <div class="film-item">
+              <div class="film-header">
+                <div class="film-title-group">
+                  <span class="film-name">The Last Ride</span>
+                  <span class="film-type">| Marathi Short Film</span>
+                </div>
+                <span class="film-client">Kalayug Films</span>
+              </div>
+              <div class="film-role">Director of Photography (Cinematographer)</div>
+              <p class="film-desc">
+                Employed gritty realism, organic handheld operation, and naturalistic street lighting to capture poignant drama and raw emotional performances.
+              </p>
+            </div>
+
+            <!-- 6. Regional & Campaign Productions -->
+            <div class="film-item">
+              <div class="film-header">
+                <div class="film-title-group">
+                  <span class="film-name">Bhavanji Ni Chakki &bull; Organ Donation Film</span>
+                  <span class="film-type">| Gujarati Short / PSA</span>
+                </div>
+                <span class="film-client">Regional / PSA</span>
+              </div>
+              <div class="film-role">Cinematographer &bull; Visual Lead</div>
+              <p class="film-desc">
+                Directed cinematography and visual continuity across regional cinematic productions and public awareness campaigns designed for maximum social and emotional impact.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- SIDEBAR COLUMN: Tools, Skills, Education -->
+      <aside class="side-col">
+
+        <!-- CAMERA SYSTEMS -->
+        <section class="sidebar-block">
+          <h2 class="sec-title">
+            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            Camera Systems
+          </h2>
+          <div class="gear-category">
+            <div class="gear-brand">ARRI</div>
+            <div class="gear-models">Alexa &bull; Amira &bull; Mini LF</div>
+          </div>
+          <div class="gear-category">
+            <div class="gear-brand">Sony Cinema</div>
+            <div class="gear-models">FX3 &bull; FX6 &bull; Venice</div>
+          </div>
+          <div class="gear-category">
+            <div class="gear-brand">RED Digital Cinema</div>
+            <div class="gear-models">V-RAPTOR &bull; KOMODO</div>
+          </div>
+          <div class="gear-category">
+            <div class="gear-brand">Canon &amp; Nikon</div>
+            <div class="gear-models">EOS C300 &bull; EOS R5 &bull; Z6 II &bull; Z7 II</div>
+          </div>
+          <div class="gear-category">
+            <div class="gear-brand">Aerial &amp; Movement</div>
+            <div class="gear-models">Licensed Drone &bull; Gimbal Rigs</div>
+          </div>
+        </section>
+
+        <!-- SOFTWARE TOOLS -->
+        <section class="sidebar-block">
+          <h2 class="sec-title">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            Software &amp; Post
+          </h2>
+          <div class="software-item">
+            <span class="software-name">DaVinci Resolve</span>
+            <span class="software-role">Color Grading &amp; Edit</span>
+          </div>
+          <div class="software-item">
+            <span class="software-name">Premiere Pro</span>
+            <span class="software-role">Master Assembly</span>
+          </div>
+          <div class="software-item">
+            <span class="software-name">Avid Media Composer</span>
+            <span class="software-role">Industry Editorial</span>
+          </div>
+          <div class="software-item">
+            <span class="software-name">Adobe Photoshop</span>
+            <span class="software-role">Concept &amp; Stills</span>
+          </div>
+        </section>
+
+        <!-- CORE COMPETENCIES -->
+        <section class="sidebar-block">
+          <h2 class="sec-title">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Core Competencies
+          </h2>
+          <div class="badge-wrap">
+            <span class="badge highlight">Visual Storytelling</span>
+            <span class="badge highlight">Lighting Design</span>
+            <span class="badge highlight">Camera Movement</span>
+            <span class="badge">Composition &amp; Angles</span>
+            <span class="badge">Cut Points Awareness</span>
+            <span class="badge">Color Grading</span>
+            <span class="badge">Creative Direction</span>
+            <span class="badge">Look-Books &amp; Moodboards</span>
+            <span class="badge">Drone Cinematography</span>
+            <span class="badge">On-Set Leadership</span>
+          </div>
+        </section>
+
+        <!-- EDUCATION & TRAINING -->
+        <section class="sidebar-block">
+          <h2 class="sec-title">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+            Education &amp; Film School
+          </h2>
+          <div class="edu-item">
+            <div class="edu-degree">Cinematography &amp; Film Production</div>
+            <div class="edu-school">Whistling Woods International</div>
+            <div class="edu-details">
+              Mumbai, India &bull; Specialized training in camera operation, lighting theory, optical science, visual aesthetics, and directing photography.
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+    </div>
+  </div>
+
+</body>
+</html>
